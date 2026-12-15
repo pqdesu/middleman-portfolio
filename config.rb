@@ -23,6 +23,9 @@ page '/*.xml', layout: false
 page '/*.json', layout: false
 page '/*.txt', layout: false
 
+# Partials are rendered inside index.html only; don't publish them as pages
+ignore 'partials/*'
+
 # With alternative layout
 # page '/path/to/file.html', layout: 'other_layout'
 
