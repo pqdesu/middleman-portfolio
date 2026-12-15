@@ -15,6 +15,13 @@
               <h3 class="mb-3 project-name"><%= project.name %></h3>
               <h5 class="mb-4 light-blue-text project-role"><%= project.role %></h5>
               <p class=""><%= project.description %></p>
+              <% if project.stack %>
+                <ul class="stack-list list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="Tech stack">
+                  <% project.stack.each do |tech| %>
+                    <li class="stack-chip"><%= tech %></li>
+                  <% end %>
+                </ul>
+              <% end %>
               <%# Links %>
               <div class="d-flex justify-content-end mt-5">
                 <div class="me-3">

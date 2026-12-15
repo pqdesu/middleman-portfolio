@@ -9,6 +9,7 @@
 - name: Robobo
   role: Back-End Developer
   description: Robobo is a AI-powered app that helps Japanese learners by breaking down sentences, explaining kanji meanings, and showing the correct readings.
+  stack: ["Ruby on Rails", "JavaScript", "SCSS"]
   image: projects/robobo/robobo-1.png #image has to be 1380x1020
   url: https://www.google.com
   github: https://github.com/Brady-Moore/robobo
@@ -17,6 +18,7 @@
 - name: Movie Watchlist
   role: Developer
   description: Movie Watchlist is a Ruby on Rails app built during Le Wagon’s bootcamp. It lets users create movie lists, add photos to lists using Cloudinary, add comments, and display posters using the TMDb API, with a clean Bootstrap design.
+  stack: ["Ruby on Rails", "Bootstrap", "Cloudinary", "TMDb API"]
   image: projects/movie-list/movie-list-1.png #image has to be 1380x1020
   url: https://pq-movie-list-8c742b573089.herokuapp.com
   github: https://github.com/pqdesu/rails-watch-list
@@ -25,6 +27,7 @@
 - name: Calculator
   role: Developer
   description: A web-based calculator built with HTML, CSS, and JavaScript. The project features a sleek glassmorphism design with soft gradients and modern buttons. It demonstrates clean UI design, custom styling, and dynamic JavaScript logic for real-time calculations.
+  stack: ["HTML", "CSS", "JavaScript"]
   image: projects/calculator-js/calculator-js.png #image has to be 1380x1020
   url: https://pedrocalculatorjs.netlify.app
   github: https://github.com/pqdesu/calculator-js
@@ -33,6 +36,7 @@
 - name: Digital Clock
   role: Developer
   description: A responsive web-based digital clock built with HTML, CSS, and JavaScript. The project features a sleek neon design with glowing time display and centered layout. It demonstrates clean UI design, use of custom fonts and JavaScript for real-time updates.
+  stack: ["HTML", "CSS", "JavaScript"]
   image: projects/digital-clock/digital-clock.png #image has to be 1380x1020
   url: https://pedrosdigitalclockjs.netlify.app
   github: https://github.com/pqdesu/digital-clock-js
