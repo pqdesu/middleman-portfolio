@@ -1,0 +1,52 @@
+// Google fonts are loaded via <link> in layouts/layout.erb
+
+// Define fonts for body and headers
+$body-font: "Comfortaa", "Helvetica", "sans-serif";
+$headers-font: "Baloo 2", "Helvetica", "sans-serif";
+
+// To use a font file (.woff) uncomment following lines
+// @font-face {
+//   font-family: "Font Name";
+//   src: font-url('FontFile.eot');
+//   src: font-url('FontFile.eot?#iefix') format('embedded-opentype'),
+//        font-url('FontFile.woff') format('woff'),
+//        font-url('FontFile.ttf') format('truetype')
+// }
+// $my-font: "Font Name";
+body {
+  font-family: $body-font;
+  font-weight: 300;
+  font-style: normal;
+}
+
+p {
+  font-size: 15px;
+}
+
+.big-title {
+  font-size: 35px;
+}
+
+.banner-name {
+  font-family: $body-font;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.banner-description {
+  font-family: $body-font;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.project-name {
+  font-weight: 500;
+  font-style: normal;
+  font-size: 28px;
+}
+
+.project-role {
+  font-weight: 400;
+  font-style: normal;
+  font-size: 21px;
+}

@@ -5,6 +5,16 @@ activate :autoprefixer do |prefix|
   prefix.browsers = "last 2 versions"
 end
 
+# Compile SCSS with Dart Sass (sass-embedded) instead of Middleman's built-in libsass.
+# Silenced deprecations all come from Bootstrap 5's source; they go away with Bootstrap 6.
+activate :external_pipeline,
+  name: :sass,
+  command: "sass --no-source-map " \
+           "--silence-deprecation=import,global-builtin,color-functions,if-function " \
+           "#{build? ? '' : '--watch'} assets/stylesheets/site.scss .tmp/dist/stylesheets/site.css",
+  source: ".tmp/dist",
+  latency: 1
+
 # Layouts
 # https://middlemanapp.com/basics/layouts/
 
