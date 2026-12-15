@@ -32,6 +32,7 @@
   url: https://pedrocalculatorjs.netlify.app
   github: https://github.com/pqdesu/calculator-js
   online: true
+  small: true
 
 - name: Digital Clock
   role: Developer
@@ -41,3 +42,4 @@
   url: https://pedrosdigitalclockjs.netlify.app
   github: https://github.com/pqdesu/digital-clock-js
   online: true
+  small: true
