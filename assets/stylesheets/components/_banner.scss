@@ -9,3 +9,41 @@
   font-size: 40px;
   color: #ffffff;
 }
+
+.banner-tagline {
+  font-size: 16px;
+  color: #dbe5f4;
+}
+
+.button-hero {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+.button-hero-primary {
+  background-color: #ffffff;
+  color: #2f5fa7;
+
+  &:hover {
+    background-color: #e8eef8;
+    color: #2f5fa7;
+  }
+}
