@@ -1,7 +1,7 @@
 - name: PetSpot
   role: Full-Stack Developer + Project Leader
   description: Petspot is a user-friendly app designed to help dog owners easily find pet-friendly places. With map-based search and community-driven insights, it makes exploring with your dog simple, fun, and stress-free.
-  image: projects/petspot/petspot-1.png #image has to be 1380x1020
+  image: projects/petspot/petspot-1.webp #1200x820 WebP, no browser chrome
   url: https://petspot-45123ebac261.herokuapp.com/
   github: https://github.com/pqdesu/pet-le-wagon
   online: true
@@ -10,7 +10,7 @@
   role: Back-End Developer
   description: Robobo is a AI-powered app that helps Japanese learners by breaking down sentences, explaining kanji meanings, and showing the correct readings.
   stack: ["Ruby on Rails", "JavaScript", "SCSS"]
-  image: projects/robobo/robobo-1.png #image has to be 1380x1020
+  image: projects/robobo/robobo-1.webp #1200x820 WebP, no browser chrome
   github: https://github.com/Brady-Moore/robobo
   online: false
 
@@ -18,7 +18,7 @@
   role: Developer
   description: Movie Watchlist is a Ruby on Rails app built during Le Wagon’s bootcamp. It lets users create movie lists, add photos to lists using Cloudinary, add comments, and display posters using the TMDb API, with a clean Bootstrap design.
   stack: ["Ruby on Rails", "Bootstrap", "Cloudinary", "TMDb API"]
-  image: projects/movie-list/movie-list-1.png #image has to be 1380x1020
+  image: projects/movie-list/movie-list-1.webp #1200x820 WebP, no browser chrome
   url: https://pq-movie-list-8c742b573089.herokuapp.com
   github: https://github.com/pqdesu/rails-watch-list
   online: true
@@ -27,7 +27,7 @@
   role: Developer
   description: A web-based calculator built with HTML, CSS, and JavaScript. The project features a sleek glassmorphism design with soft gradients and modern buttons. It demonstrates clean UI design, custom styling, and dynamic JavaScript logic for real-time calculations.
   stack: ["HTML", "CSS", "JavaScript"]
-  image: projects/calculator-js/calculator-js.png #image has to be 1380x1020
+  image: projects/calculator-js/calculator-js.webp #1200x820 WebP, no browser chrome
   url: https://pedrocalculatorjs.netlify.app
   github: https://github.com/pqdesu/calculator-js
   online: true
@@ -37,7 +37,7 @@
   role: Developer
   description: A responsive web-based digital clock built with HTML, CSS, and JavaScript. The project features a sleek neon design with glowing time display and centered layout. It demonstrates clean UI design, use of custom fonts and JavaScript for real-time updates.
   stack: ["HTML", "CSS", "JavaScript"]
-  image: projects/digital-clock/digital-clock.png #image has to be 1380x1020
+  image: projects/digital-clock/digital-clock.webp #1200x820 WebP, no browser chrome
   url: https://pedrosdigitalclockjs.netlify.app
   github: https://github.com/pqdesu/digital-clock-js
   online: true
