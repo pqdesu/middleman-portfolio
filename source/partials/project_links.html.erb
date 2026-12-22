@@ -1,18 +1,22 @@
 <% if project.stack %>
-  <ul class="stack-list list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="Tech stack">
+  <ul class="stack-list list-unstyled d-flex flex-wrap gap-2 mb-0" data-reveal="list" aria-label="Tech stack">
     <% project.stack.each do |tech| %>
       <li class="stack-chip"><%= tech %></li>
     <% end %>
   </ul>
 <% end %>
+<% if project.online? || project.github %>
 <div class="d-flex flex-wrap gap-2 mt-4">
   <%# Plain <a>: padrino's block link_to renders nothing under Erubi %>
   <% if project.online? %>
     <a href="<%= project.url %>" class="button-project button-project-primary" target="_blank" rel="noopener" aria-label="<%= project.name %> live demo (opens in a new tab)">
-      Live demo <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right-from-square"/></svg>
+      Live demo <svg class="icon icon-out" aria-hidden="true"><use href="#icon-arrow-up-right-from-square"/></svg>
     </a>
   <% end %>
+  <% if project.github %>
   <a href="<%= project.github %>" class="button-project" target="_blank" rel="noopener" aria-label="<%= project.name %> source code on GitHub (opens in a new tab)">
     <svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg> Code
   </a>
+  <% end %>
 </div>
+<% end %>

@@ -1,0 +1,42 @@
+#contact {
+  container-type: inline-size;
+}
+
+.contact {
+  --email-size: min(5.2cqi, 3.5rem); // always fits on one line
+  --line-end: calc(var(--email-size) * 0.6); // the line stops at the middle of the email address
+}
+
+.contact-lead {
+  max-width: 36rem;
+  margin: 1.5rem 0 3rem;
+  font-size: 1.125rem;
+  color: $muted;
+}
+
+.contact-email {
+  margin: 0;
+  font-size: var(--email-size);
+  font-stretch: 125%;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+
+  a {
+    color: $text-color;
+    text-decoration-color: $border;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 200ms ease;
+
+    &:hover {
+      text-decoration-color: $brand;
+    }
+  }
+}
+
+// Leaves enough page below the email for the line to reach it
+.contact-links {
+  min-height: 42vh;
+  padding: 2.5rem 0 0 var(--rail);
+}

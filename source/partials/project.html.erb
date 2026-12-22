@@ -1,0 +1,16 @@
+<article class="leg <%= css %>" style="--line: <%= project.color %>; --prev: <%= previous.color %>">
+  <h3 class="stop title-medium"><%= project.name %></h3>
+  <p class="project-role"><%= project.role %></p>
+  <div class="shot-cropped" data-reveal="block">
+    <%= partial 'partials/project_shot', locals: { project: project, loading: 'lazy' } %>
+  </div>
+  <div class="project-details">
+    <% (project.gallery || []).each do |shot| %>
+      <div data-reveal="block">
+        <%= partial 'partials/gallery_shot', locals: { project: project, shot: shot } %>
+      </div>
+    <% end %>
+    <p><%= project.description %></p>
+  </div>
+  <%= partial 'partials/project_links', locals: { project: project } %>
+</article>

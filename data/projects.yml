@@ -1,6 +1,7 @@
 - name: PetSpot
   role: Full-Stack Developer + Project Leader
-  description: Petspot is a user-friendly app designed to help dog owners easily find pet-friendly places. With map-based search and community-driven insights, it makes exploring with your dog simple, fun, and stress-free.
+  color: "#f9ce60" #colour of the line beside this project
+  description: PetSpot is a user-friendly app designed to help dog owners easily find pet-friendly places. With map-based search and community-driven insights, it makes exploring with your dog simple, fun, and stress-free.
   stack: ["Ruby on Rails", "JavaScript", "Stimulus", "PostgreSQL", "Mapbox"]
   image: projects/petspot/petspot-1.webp #1200x820 WebP, no browser chrome
   gallery:
@@ -9,12 +10,13 @@
     - image: projects/petspot/petspot-3.webp
       alt: Location page with a photo, a map and amenity icons
   url: https://petspot-45123ebac261.herokuapp.com/
-  github: https://github.com/pqdesu/pet-le-wagon
-  online: true
+  # github: https://github.com/pqdesu/petspot #private; uncomment once it is public
+  online: false #demo is down; set to true once it is redeployed
 
 - name: Robobo
   role: Back-End Developer
-  description: Robobo is a AI-powered app that helps Japanese learners by breaking down sentences, explaining kanji meanings, and showing the correct readings.
+  color: "#8fb8f0"
+  description: Robobo is an AI-powered app that helps Japanese learners by breaking down sentences, explaining kanji meanings, and showing the correct readings.
   stack: ["Ruby on Rails", "JavaScript", "SCSS"]
   image: projects/robobo/robobo-1.webp #1200x820 WebP, no browser chrome
   gallery:
@@ -25,12 +27,13 @@
 
 - name: Movie Watchlist
   role: Solo Developer
+  color: "#ff7466"
   description: Movie Watchlist is a Ruby on Rails app built during Le Wagon’s bootcamp. It lets users create movie lists, add photos to lists using Cloudinary, add comments, and display posters using the TMDb API, with a clean Bootstrap design.
   stack: ["Ruby on Rails", "Bootstrap", "Cloudinary", "TMDb API"]
   image: projects/movie-list/movie-list-1.webp #1200x820 WebP, no browser chrome
   url: https://pq-movie-list-8c742b573089.herokuapp.com
   github: https://github.com/pqdesu/rails-watch-list
-  online: true
+  online: false #demo is down; set to true once it is redeployed
 
 - name: Calculator
   role: Solo Developer
