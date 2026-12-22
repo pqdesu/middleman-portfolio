@@ -10,6 +10,17 @@
             <%# Screenshots are 1200x820 WebP; the first one is above the fold, so only later ones lazy-load %>
             <div class="card-image w-100">
               <%= partial 'partials/project_shot', locals: { project: project, loading: (index.zero? ? 'eager' : 'lazy') } %>
+              <% if project.gallery %>
+                <div class="row g-3 mt-1">
+                  <% project.gallery.each do |shot| %>
+                    <div class="col-6">
+                      <a href="<%= image_path shot.image %>" class="project-shot d-block" target="_blank" rel="noopener" aria-label="<%= project.name %>: <%= shot.alt %> (opens full size in a new tab)">
+                        <%= image_tag shot.image, alt: "", class: "img-fluid", width: 1200, height: 820, loading: "lazy" %>
+                      </a>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
             </div>
             <%# Details %>
             <div class="w-100">

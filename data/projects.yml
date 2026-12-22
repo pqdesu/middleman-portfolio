@@ -3,6 +3,11 @@
   description: Petspot is a user-friendly app designed to help dog owners easily find pet-friendly places. With map-based search and community-driven insights, it makes exploring with your dog simple, fun, and stress-free.
   stack: ["Ruby on Rails", "JavaScript", "Stimulus", "PostgreSQL", "Mapbox"]
   image: projects/petspot/petspot-1.webp #1200x820 WebP, no browser chrome
+  gallery:
+    - image: projects/petspot/petspot-2.webp
+      alt: Search results on a map, with cards for six pet-friendly locations
+    - image: projects/petspot/petspot-3.webp
+      alt: Location page with a photo, a map and amenity icons
   url: https://petspot-45123ebac261.herokuapp.com/
   github: https://github.com/pqdesu/pet-le-wagon
   online: true
@@ -12,6 +17,9 @@
   description: Robobo is a AI-powered app that helps Japanese learners by breaking down sentences, explaining kanji meanings, and showing the correct readings.
   stack: ["Ruby on Rails", "JavaScript", "SCSS"]
   image: projects/robobo/robobo-1.webp #1200x820 WebP, no browser chrome
+  gallery:
+    - image: projects/robobo/robobo-2.webp
+      alt: Form for pasting Japanese text to start a conversation
   github: https://github.com/Brady-Moore/robobo
   online: false
 
