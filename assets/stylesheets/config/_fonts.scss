@@ -40,3 +40,14 @@ $name-font: "Comfortaa", "Helvetica", sans-serif;
   font-style: normal;
   font-size: 18px;
 }
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
