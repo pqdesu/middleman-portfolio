@@ -1,6 +1,6 @@
 .banner {
   height: 50vh;
-  background-color: #2f5fa7;
+  background-color: $brand;
   border-radius: 2rem;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.15);
 }
@@ -40,10 +40,10 @@
 
 .button-hero-primary {
   background-color: #ffffff;
-  color: #2f5fa7;
+  color: $brand;
 
   &:hover {
     background-color: #e8eef8;
-    color: #2f5fa7;
+    color: $brand;
   }
 }
