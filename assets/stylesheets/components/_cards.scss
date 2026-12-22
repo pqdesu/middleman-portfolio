@@ -6,6 +6,12 @@
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
 }
 
+.project + .project {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 2px solid #cccccc;
+}
+
 .stack-chip {
   font-size: 13px;
   font-weight: 500;
