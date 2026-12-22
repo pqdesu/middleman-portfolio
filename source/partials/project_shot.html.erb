@@ -1,5 +1,11 @@
-<%# Opens the demo, or the repo when there is no demo %>
-<% target = project.online? ? 'live demo' : 'source code on GitHub' %>
-<a href="<%= project.online? ? project.url : project.github %>" class="project-shot d-block" target="_blank" rel="noopener" aria-label="<%= project.name %> screenshot: open <%= target %> (opens in a new tab)">
+<%# Opens the demo, or the repo when there is no demo, or the full-size image when there is neither %>
+<% href, target = if project.online?
+     [project.url, 'live demo']
+   elsif project.github
+     [project.github, 'source code on GitHub']
+   else
+     [image_path(project.image), 'full size']
+   end %>
+<a href="<%= href %>" class="project-shot d-block" target="_blank" rel="noopener" aria-label="<%= project.name %> screenshot: open <%= target %> (opens in a new tab)">
   <%= image_tag project.image, alt: "", class: "img-fluid", width: 1200, height: 820, loading: loading %>
 </a>

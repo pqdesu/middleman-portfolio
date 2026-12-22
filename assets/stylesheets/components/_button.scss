@@ -1,54 +1,66 @@
-.button-social {
+%button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  font-size: 20px;
-  color: #eaeaea;
+  min-height: 44px;
+  border-radius: 9999px;
   text-decoration: none;
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms $ease-out;
 
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    color: #ffffff;
+  .icon {
+    transition: transform 220ms $ease-out;
   }
 
-  &:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 2px;
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transform: scale(0.97);
+      transition-duration: 100ms;
+    }
+  }
+}
+
+.button-social {
+  @extend %button;
+  width: 44px;
+  font-size: 20px;
+  color: $muted;
+
+  &:hover {
+    background-color: $surface;
+    color: $text-color;
   }
 }
 
 .button-project {
-  display: inline-flex;
-  align-items: center;
+  @extend %button;
   gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid $brand;
-  border-radius: 8px;
+  padding: 0 20px;
+  border: 1px solid $border;
   font-size: 15px;
   font-weight: 600;
-  color: $brand;
-  text-decoration: none;
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+  color: $text-color;
 
-  &:hover,
-  &:focus-visible {
-    background-color: $brand;
-    color: #ffffff;
+  &:hover {
+    border-color: $muted;
+    background-color: $surface;
+    color: $text-color;
   }
 }
 
 .button-project-primary {
+  border-color: $brand;
   background-color: $brand;
-  color: #ffffff;
+  color: $bg-color;
 
-  &:hover,
-  &:focus-visible {
-    background-color: #244a82;
-    border-color: #244a82;
+  &:hover {
+    border-color: $brand-light;
+    background-color: $brand-light;
+    color: $bg-color;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover .icon-out {
+      transform: translate(2px, -2px);
+    }
   }
 }

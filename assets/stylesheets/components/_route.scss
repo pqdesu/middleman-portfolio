@@ -1,0 +1,176 @@
+// The line of light. Each .leg is one stretch of it, in its own --line colour,
+// blending from the previous leg's colour (--prev). Each .stop is a station on it.
+.route {
+  --rail: 2rem;
+
+  @include media-breakpoint-up(md) {
+    --rail: 4.5rem;
+  }
+}
+
+.leg {
+  --line: #{$brand};
+  --from: var(--prev, var(--line));
+
+  position: relative;
+  padding: 4rem 0 4rem var(--rail);
+
+  // ::before is the lit line, ::after the unlit cover that shrinks away on scroll
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: var(--line-end, 0);
+    left: 0;
+    width: $line-width;
+  }
+
+  &::before {
+    background-image: linear-gradient(var(--from), var(--line) 8rem);
+  }
+
+  &::after {
+    display: none;
+    background-color: $border;
+    transform-origin: bottom;
+  }
+}
+
+.leg-last {
+  padding-bottom: 0;
+}
+
+.stop {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: calc(0.5lh - 0.75rem);
+    left: calc(var(--rail) * -1 + #{$line-width * 0.5} - 0.75rem);
+    width: 1.5rem;
+    height: 1.5rem;
+    border: $line-width solid var(--line);
+    border-radius: 50%;
+    background-color: $text-color;
+  }
+}
+
+// Two projects side by side: the line forks, and the second colour takes the branch
+.fork {
+  position: relative;
+}
+
+.fork-branch {
+  display: none;
+}
+
+@include media-breakpoint-up(lg) {
+  .fork {
+    --bend: 3.5rem;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+
+    > .leg {
+      padding-top: calc(var(--bend) + 3rem);
+    }
+
+    > .leg-branch {
+      --from: var(--line);
+
+      align-self: start;
+      margin-top: var(--bend);
+      padding-top: 3rem;
+    }
+  }
+
+  .fork-branch,
+  .fork-branch::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(50% + 1.5rem + #{$line-width});
+    height: var(--bend);
+    border: solid $border;
+    border-width: $line-width $line-width 0 0;
+    border-top-right-radius: var(--bend);
+  }
+
+  .fork-branch {
+    display: block;
+
+    &::after {
+      content: "";
+      top: -$line-width;
+      width: calc(100% + #{$line-width});
+      border-color: var(--line);
+    }
+  }
+}
+
+@keyframes uncover-line {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes light-stop {
+  from {
+    border-color: $border;
+    background-color: $bg-color;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes run-branch {
+  from {
+    clip-path: inset(0 100% calc(100% - #{$line-width}) 0);
+  }
+
+  70% {
+    clip-path: inset(0 0 calc(100% - #{$line-width}) 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+// Browsers without scroll timelines, and reduced motion, get the line fully lit
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    // The insets leave a zero-height band 60% down the screen, so the tip stays there
+    .leg::after {
+      display: block;
+      animation: uncover-line linear both;
+      animation-timeline: view(block 60% 40%);
+    }
+
+    .stop::before {
+      animation: light-stop linear both;
+      animation-timeline: view(block 60% 40%);
+      animation-range: cover -50% cover 150%;
+    }
+
+    @include media-breakpoint-up(lg) {
+      // The branch takes 3x its height to run across, so its leg starts late and catches up
+      .fork-branch::after {
+        animation: run-branch linear both;
+        animation-timeline: view(block 60% 40%);
+        animation-range: cover 0% cover 300%;
+      }
+
+      .leg-branch::after {
+        animation-range: cover 7rem cover 100%;
+      }
+
+      .leg-branch .stop::before {
+        animation-range: cover 5.5rem cover 8.5rem;
+      }
+    }
+  }
+}

@@ -1,53 +1,147 @@
 .banner {
-  height: 50vh;
-  background-color: $brand;
-  border-radius: 2rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.15);
-}
+  --bend: 3.5rem;
 
-.big-text {
-  font-size: 40px;
-  color: #ffffff;
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding: 1.5rem 0 var(--bend) var(--rail);
 
   @include media-breakpoint-up(md) {
-    font-size: 56px;
+    grid-template-columns: 1fr minmax(0, 27rem);
+    align-items: end;
+    gap: 3rem;
+    padding-top: 2rem;
   }
+}
+
+.banner-text {
+  @include media-breakpoint-up(md) {
+    align-self: center;
+  }
+}
+
+.banner-name {
+  margin-bottom: 1.5rem;
+  text-indent: -0.05em; // lines the letters up with the text below
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+
+  span {
+    display: block;
+  }
+}
+
+.banner-description {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 500;
 }
 
 .banner-tagline {
-  font-size: 16px;
-  color: #dbe5f4;
+  margin-bottom: 2rem;
+  font-size: 1.0625rem;
+  color: $muted;
 }
 
-.button-hero {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid #ffffff;
-  border-radius: 8px;
-  font-weight: 600;
-  color: #ffffff;
-  text-decoration: none;
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+// Lines the first icon up with the text above, not its 44px tap area
+.banner-actions ul {
+  margin-left: -12px;
+}
 
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    color: #ffffff;
+// Stands on the line, which starts under it
+.banner-portrait {
+  overflow: hidden;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background-color: $brand;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  &:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 2px;
+  @include media-breakpoint-down(md) {
+    width: 100%;
+    max-width: 24rem;
+    margin-inline: auto;
   }
 }
 
-.button-hero-primary {
-  background-color: #ffffff;
-  color: $brand;
+// Runs left from the portrait, then bends down into the first leg
+.banner-line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--bend);
+  border: solid $brand;
+  border-width: $line-width 0 0 $line-width;
+  border-top-left-radius: var(--bend);
+}
 
-  &:hover {
-    background-color: #e8eef8;
-    color: $brand;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 0));
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes run-line {
+  from {
+    clip-path: inset(0 0 calc(100% - #{$line-width}) 100%);
+  }
+
+  60% {
+    clip-path: inset(0 0 calc(100% - #{$line-width}) 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.banner-name,
+.banner-intro,
+.banner-actions {
+  animation: rise 900ms $ease-out both;
+}
+
+.banner-name {
+  --rise: 28px;
+}
+
+.banner-intro {
+  --rise: 20px;
+  animation-delay: 100ms;
+}
+
+.banner-actions {
+  --rise: 14px;
+  animation-delay: 180ms;
+}
+
+.banner-portrait {
+  animation: fade 900ms $ease-out both;
+}
+
+.banner-line {
+  animation: run-line 1200ms $ease-in-out 200ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-name,
+  .banner-intro,
+  .banner-actions,
+  .banner-line {
+    animation-name: fade;
+    animation-delay: 0ms;
   }
 }

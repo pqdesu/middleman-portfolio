@@ -1,0 +1,20 @@
+<article class="leg" style="--line: <%= project.color %>; --prev: var(--bs-primary)">
+  <h3 class="stop title-large"><%= project.name %></h3>
+  <p class="project-role"><%= project.role %></p>
+  <div class="lead-project-shots">
+    <div data-reveal="block">
+      <%= partial 'partials/project_shot', locals: { project: project, loading: 'eager' } %>
+    </div>
+    <% (project.gallery || []).each do |shot| %>
+      <div data-reveal="block">
+        <%= partial 'partials/gallery_shot', locals: { project: project, shot: shot } %>
+      </div>
+    <% end %>
+  </div>
+  <div class="lead-project-details">
+    <p><%= project.description %></p>
+    <div>
+      <%= partial 'partials/project_links', locals: { project: project } %>
+    </div>
+  </div>
+</article>

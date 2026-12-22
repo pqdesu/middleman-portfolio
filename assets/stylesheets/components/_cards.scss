@@ -1,45 +1,129 @@
-.card-image img {
-  height: auto;
-  display: block;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-}
-
 .project-shot {
-  border-radius: 8px;
+  height: 100%;
+  border-radius: 16px;
 
-  &:focus-visible {
-    outline: 2px solid $brand;
-    outline-offset: 4px;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: inherit;
+    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    transition: transform 150ms ease-out;
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    transition: transform 300ms $ease-out;
 
     &:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px);
     }
   }
 }
 
-.project + .project {
-  margin-top: 2.5rem;
-  padding-top: 2.5rem;
-  border-top: 2px solid #cccccc;
+// For screenshots whose lower part is empty
+.shot-cropped img {
+  aspect-ratio: 1200 / 520;
 }
 
 .stack-chip {
   font-size: 13px;
   font-weight: 500;
   line-height: 1;
-  padding: 6px 10px;
-  border-radius: 9999px;
-  background-color: #e8eef8;
-  color: $brand;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background-color: $surface;
 }
 
-.small-project-name {
-  font-weight: 500;
-  font-size: 20px;
+.project-role {
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+  color: $muted;
+}
+
+// One large screenshot, with the gallery stacked beside it at the same total height
+.lead-project-shots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: 2fr 1fr;
+
+    > :first-child {
+      grid-row: 1 / 3;
+      grid-column: 1;
+    }
+  }
+}
+
+.lead-project-details {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+
+  > p {
+    max-width: 60ch;
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+  }
+}
+
+// A second screenshot, when there is one, sits beside the description
+.project-details {
+  display: grid;
+  align-items: start;
+  gap: 1rem 1.5rem;
+  margin: 1.5rem 0;
+
+  p {
+    margin: 0;
+  }
+
+  @include media-breakpoint-up(sm) {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+}
+
+.small-projects {
+  display: grid;
+  gap: 2.5rem;
+  margin: 2.5rem 0 0;
+
+  li.small-project {
+    display: grid;
+    gap: 1.25rem;
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: 13rem 1fr;
+      align-items: start;
+      gap: 2rem;
+    }
+
+    @include media-breakpoint-up(lg) {
+      grid-template-columns: 15rem 1fr 17rem;
+    }
+  }
+
+  p {
+    max-width: 60ch;
+    margin: 0;
+    color: $muted;
+  }
+
+  .project-links {
+    @include media-breakpoint-between(md, lg) {
+      grid-column: 2;
+    }
+  }
 }

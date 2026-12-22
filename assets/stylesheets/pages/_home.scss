@@ -1,19 +1,20 @@
 // Specific CSS for your home-page
+html {
+  color-scheme: dark;
+  scroll-padding-top: 4.5rem; // clears the sticky menu
+  scrollbar-color: $border $bg-color;
+}
+
 body {
-  background-image: url("/images/bg-image-gemini.webp");
+  -webkit-font-smoothing: antialiased;
 }
 
-h2 {
-  font-weight: 600;
+::selection {
+  background-color: $brand;
+  color: $bg-color;
 }
 
-.section-card {
-  background-color: #fcfcfd;
-  height: auto;
-  width: auto;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  border-radius: 20px;
-  padding: 10px;
-  border: 1px solid;
-  border-color: #e6e6e6;
+a:focus-visible {
+  outline: 2px solid $brand-light;
+  outline-offset: 3px;
 }

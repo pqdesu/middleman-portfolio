@@ -1,0 +1,45 @@
+// site.js adds .is-waiting to [data-reveal] blocks below the screen and removes it
+// when they scroll in, so everything stays visible without JavaScript.
+[data-reveal="block"],
+[data-reveal="list"] > li {
+  transition: opacity 800ms $ease-out, transform 800ms $ease-out;
+}
+
+[data-reveal="list"] > li {
+  transition-duration: 500ms;
+
+  // Shrinking gaps, so the group reads as one wave
+  @each $n, $delay in (2: 60ms, 3: 110ms, 4: 150ms, 5: 180ms) {
+    &:nth-child(#{$n}) {
+      transition-delay: $delay;
+    }
+  }
+
+  &:nth-child(n + 6) {
+    transition-delay: 200ms;
+  }
+}
+
+@media screen {
+  [data-reveal].is-waiting,
+  [data-reveal].is-waiting > li {
+    transition: none;
+  }
+
+  [data-reveal="block"].is-waiting {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  [data-reveal="list"].is-waiting > li {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].is-waiting,
+  [data-reveal].is-waiting > li {
+    transform: none !important; // fade only, whatever the reveal type
+  }
+}
