@@ -8,6 +8,10 @@
 .big-text {
   font-size: 40px;
   color: #ffffff;
+
+  @include media-breakpoint-up(md) {
+    font-size: 56px;
+  }
 }
 
 .banner-tagline {
