@@ -14,7 +14,7 @@
             <%# Details %>
             <div class="d-flex flex-column justify-content-start mx-auto ms-md-5 my-auto w-100">
               <h3 class="mb-3 project-name"><%= project.name %></h3>
-              <h5 class="mb-4 brand-text project-role"><%= project.role %></h5>
+              <p class="mb-4 brand-text project-role"><%= project.role %></p>
               <p class=""><%= project.description %></p>
               <%= partial 'partials/project_links', locals: { project: project } %>
             </div>
