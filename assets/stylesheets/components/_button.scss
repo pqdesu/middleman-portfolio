@@ -27,23 +27,23 @@
   gap: 8px;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid #2f5fa7;
+  border: 1px solid $brand;
   border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
-  color: #2f5fa7;
+  color: $brand;
   text-decoration: none;
   transition: background-color 150ms ease-out, color 150ms ease-out;
 
   &:hover,
   &:focus-visible {
-    background-color: #2f5fa7;
+    background-color: $brand;
     color: #ffffff;
   }
 }
 
 .button-project-primary {
-  background-color: #2f5fa7;
+  background-color: $brand;
   color: #ffffff;
 
   &:hover,

@@ -1,7 +1,13 @@
 - name: PetSpot
   role: Full-Stack Developer + Project Leader
   description: Petspot is a user-friendly app designed to help dog owners easily find pet-friendly places. With map-based search and community-driven insights, it makes exploring with your dog simple, fun, and stress-free.
+  stack: ["Ruby on Rails", "JavaScript", "Stimulus", "PostgreSQL", "Mapbox"]
   image: projects/petspot/petspot-1.webp #1200x820 WebP, no browser chrome
+  gallery:
+    - image: projects/petspot/petspot-2.webp
+      alt: Search results on a map, with cards for six pet-friendly locations
+    - image: projects/petspot/petspot-3.webp
+      alt: Location page with a photo, a map and amenity icons
   url: https://petspot-45123ebac261.herokuapp.com/
   github: https://github.com/pqdesu/pet-le-wagon
   online: true
@@ -11,11 +17,14 @@
   description: Robobo is a AI-powered app that helps Japanese learners by breaking down sentences, explaining kanji meanings, and showing the correct readings.
   stack: ["Ruby on Rails", "JavaScript", "SCSS"]
   image: projects/robobo/robobo-1.webp #1200x820 WebP, no browser chrome
+  gallery:
+    - image: projects/robobo/robobo-2.webp
+      alt: Form for pasting Japanese text to start a conversation
   github: https://github.com/Brady-Moore/robobo
   online: false
 
 - name: Movie Watchlist
-  role: Developer
+  role: Solo Developer
   description: Movie Watchlist is a Ruby on Rails app built during Le Wagon’s bootcamp. It lets users create movie lists, add photos to lists using Cloudinary, add comments, and display posters using the TMDb API, with a clean Bootstrap design.
   stack: ["Ruby on Rails", "Bootstrap", "Cloudinary", "TMDb API"]
   image: projects/movie-list/movie-list-1.webp #1200x820 WebP, no browser chrome
@@ -24,7 +33,7 @@
   online: true
 
 - name: Calculator
-  role: Developer
+  role: Solo Developer
   description: A web-based calculator built with HTML, CSS, and JavaScript. The project features a sleek glassmorphism design with soft gradients and modern buttons. It demonstrates clean UI design, custom styling, and dynamic JavaScript logic for real-time calculations.
   stack: ["HTML", "CSS", "JavaScript"]
   image: projects/calculator-js/calculator-js.webp #1200x820 WebP, no browser chrome
@@ -34,7 +43,7 @@
   small: true
 
 - name: Digital Clock
-  role: Developer
+  role: Solo Developer
   description: A responsive web-based digital clock built with HTML, CSS, and JavaScript. The project features a sleek neon design with glowing time display and centered layout. It demonstrates clean UI design, use of custom fonts and JavaScript for real-time updates.
   stack: ["HTML", "CSS", "JavaScript"]
   image: projects/digital-clock/digital-clock.webp #1200x820 WebP, no browser chrome

@@ -11,7 +11,7 @@ activate :external_pipeline,
   name: :sass,
   command: "sass --no-source-map " \
            "--silence-deprecation=import,global-builtin,color-functions,if-function " \
-           "#{build? ? '' : '--watch'} assets/stylesheets/site.scss .tmp/dist/stylesheets/site.css",
+           "#{build? ? '--style=compressed' : '--watch'} assets/stylesheets/site.scss .tmp/dist/stylesheets/site.css",
   source: ".tmp/dist",
   latency: 1
 
@@ -48,12 +48,4 @@ ignore 'partials/*'
 #   def some_helper
 #     'Helping'
 #   end
-# end
-
-# Build-specific configuration
-# https://middlemanapp.com/advanced/configuration/#environment-specific-settings
-
-# configure :build do
-#   activate :minify_css
-#   activate :minify_javascript
 # end

@@ -1,0 +1,28 @@
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 500;
+  color: $brand;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.skip-link:focus {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background-color: $brand;
+  color: #ffffff;
+}
+
+main:focus {
+  outline: none;
+}

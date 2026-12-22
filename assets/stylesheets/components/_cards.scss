@@ -6,6 +6,29 @@
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
 }
 
+.project-shot {
+  border-radius: 8px;
+
+  &:focus-visible {
+    outline: 2px solid $brand;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 150ms ease-out;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.project + .project {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 2px solid #cccccc;
+}
+
 .stack-chip {
   font-size: 13px;
   font-weight: 500;
@@ -13,10 +36,10 @@
   padding: 6px 10px;
   border-radius: 9999px;
   background-color: #e8eef8;
-  color: #2f5fa7;
+  color: $brand;
 }
 
 .small-project-name {
   font-weight: 500;
-  font-size: 22px;
+  font-size: 20px;
 }

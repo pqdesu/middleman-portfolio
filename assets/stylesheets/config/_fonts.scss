@@ -1,8 +1,9 @@
 // Google fonts are loaded via <link> in layouts/layout.erb
 
-// Define fonts for body and headers
-$body-font: "Comfortaa", "Helvetica", "sans-serif";
-$headers-font: "Baloo 2", "Helvetica", "sans-serif";
+// Define fonts for body, headers and the banner name
+$body-font: "Inter", "Helvetica", sans-serif;
+$headers-font: "Baloo 2", "Helvetica", sans-serif;
+$name-font: "Comfortaa", "Helvetica", sans-serif;
 
 // To use a font file (.woff) uncomment following lines
 // @font-face {
@@ -13,28 +14,17 @@ $headers-font: "Baloo 2", "Helvetica", "sans-serif";
 //        font-url('FontFile.ttf') format('truetype')
 // }
 // $my-font: "Font Name";
-body {
-  font-family: $body-font;
-  font-weight: 300;
-  font-style: normal;
-}
-
-p {
-  font-size: 15px;
-}
-
 .big-title {
-  font-size: 35px;
+  font-size: 32px;
 }
 
 .banner-name {
-  font-family: $body-font;
+  font-family: $name-font;
   font-weight: 700;
   font-style: normal;
 }
 
 .banner-description {
-  font-family: $body-font;
   font-weight: 500;
   font-style: normal;
 }
@@ -42,11 +32,22 @@ p {
 .project-name {
   font-weight: 500;
   font-style: normal;
-  font-size: 28px;
+  font-size: 24px;
 }
 
 .project-role {
   font-weight: 400;
   font-style: normal;
-  font-size: 21px;
+  font-size: 18px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }

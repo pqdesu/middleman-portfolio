@@ -6,23 +6,30 @@
         <div class="break-line mb-md-5"></div>
         <% featured = data.projects.reject { |p| p.small } %>
         <% featured.each_with_index do |project, index| %>
-          <div class="d-flex flex-column flex-md-row gap-4 my-5">
+          <div class="project d-flex flex-column flex-md-row align-items-md-center gap-4 gap-md-5">
             <%# Screenshots are 1200x820 WebP; the first one is above the fold, so only later ones lazy-load %>
-            <div class="card-image mx-auto ms-md-2 w-100 mb-5 mt-md-5">
-              <%= image_tag project.image, alt: "#{project.name} screenshot", class: "img-fluid", width: 1200, height: 820, loading: (index.zero? ? "eager" : "lazy") %>
+            <div class="card-image w-100">
+              <%= partial 'partials/project_shot', locals: { project: project, loading: (index.zero? ? 'eager' : 'lazy') } %>
+              <% if project.gallery %>
+                <div class="row g-3 mt-1">
+                  <% project.gallery.each do |shot| %>
+                    <div class="col-6">
+                      <a href="<%= image_path shot.image %>" class="project-shot d-block" target="_blank" rel="noopener" aria-label="<%= project.name %>: <%= shot.alt %> (opens full size in a new tab)">
+                        <%= image_tag shot.image, alt: "", class: "img-fluid", width: 1200, height: 820, loading: "lazy" %>
+                      </a>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
             </div>
             <%# Details %>
-            <div class="d-flex flex-column justify-content-start mx-auto ms-md-5 my-auto w-100">
+            <div class="w-100">
               <h3 class="mb-3 project-name"><%= project.name %></h3>
-              <h5 class="mb-4 light-blue-text project-role"><%= project.role %></h5>
+              <p class="mb-4 brand-text project-role"><%= project.role %></p>
               <p class=""><%= project.description %></p>
               <%= partial 'partials/project_links', locals: { project: project } %>
             </div>
           </div>
-          <div class="small-spacing"></div>
-          <% unless index == featured.size - 1 %>
-            <div class="break-line-small"></div>
-          <% end %>
         <% end %>
 
         <% small = data.projects.select { |p| p.small } %>
@@ -32,7 +39,9 @@
             <% small.each do |project| %>
               <div class="col-md-6">
                 <div class="small-project card-image h-100">
-                  <%= image_tag project.image, alt: "#{project.name} screenshot", class: "img-fluid mb-3", width: 1200, height: 820, loading: "lazy" %>
+                  <div class="mb-3">
+                    <%= partial 'partials/project_shot', locals: { project: project, loading: 'lazy' } %>
+                  </div>
                   <h4 class="small-project-name mb-2"><%= project.name %></h4>
                   <p><%= project.description %></p>
                   <%= partial 'partials/project_links', locals: { project: project } %>
