@@ -1,8 +1,23 @@
 # Portfolio redesign: full report
 
-**Date:** 2026-12-22
+**Status:** The redesign is done and live. Seven points are open, as of 2026-12-23.
 **Live site:** https://pqsportfolio.netlify.app
-**Pull request:** https://github.com/pqdesu/middleman-portfolio/pull/42 (merged)
+**Code:** https://github.com/pqdesu/middleman-portfolio/pull/42, merged into `master` on 2026-12-22. To see every change, run `git diff f5604ba 39aa7fe`.
+
+## Start here
+
+This is a one-page portfolio built with Middleman (Ruby), Sass and Bootstrap's CSS. In December 2026 it was redesigned around a line of light that draws itself as you scroll. Nothing is half-built. What remains is content, dead demos and browser testing.
+
+- **To continue the work,** go to [Open points](#13-open-points). Points 1 to 4 need Pedro first. Points 5 and 6 can start now.
+- **To edit the site,** read [How to change common things](#14-how-to-change-common-things) and [Good to know](#15-good-to-know) first.
+
+| To do this | Run this from the project folder |
+|---|---|
+| Install | `bundle install`, with Ruby 4.0.9 |
+| Preview | `bundle exec middleman`, then open http://localhost:4567 |
+| Build | `bundle exec middleman build`. It should end with "Project built successfully" |
+| Test | The steps in [section 12](#12-checks) |
+| Publish | Merge into `master`. Netlify then builds and publishes the site |
 
 ## Contents
 
@@ -18,8 +33,9 @@
 10. [Text and link changes](#10-text-and-link-changes)
 11. [Changes file by file](#11-changes-file-by-file)
 12. [Checks](#12-checks)
-13. [Known limits and next steps](#13-known-limits-and-next-steps)
+13. [Open points](#13-open-points)
 14. [How to change common things](#14-how-to-change-common-things)
+15. [Good to know](#15-good-to-know)
 
 ## 1. Summary
 
@@ -51,6 +67,19 @@ The picture on the right shows the line fully lit. On the real page it draws as 
 4. **Full version.** The remaining sections were built and the feedback applied everywhere.
 5. **Links.** Pedro chose to hide the dead project buttons.
 6. **Release.** The work was committed, reviewed on Netlify's preview, and merged.
+
+What Pedro asked for, and where it stands:
+
+| Request | Status |
+|---|---|
+| A sleek, modern design | Done |
+| Animation on scroll, on button clicks and when lists appear | Done |
+| A futuristic look | Done |
+| Everything smoother | Done in Chrome. Not tested on slow devices, see [open point 5](#5-test-in-other-browsers-and-on-real-devices) |
+| A background lighter than black | Done |
+| A centred photo | Done |
+| Hide the dead project buttons | Done. Restoring them is [open point 1](#1-petspot-has-no-working-link) and [2](#2-movie-watchlists-demo-is-down) |
+| A detailed record of the changes and decisions | Done, this document |
 
 ## 4. The idea
 
@@ -124,9 +153,12 @@ Line colours, set per project in `data/projects.yml`:
 How the portrait was made:
 
 1. The original 3877px photo was recovered from the git history.
-2. The background was removed with a tool running on this computer. The photo was not uploaded anywhere.
-3. It was cropped so the face sits in the middle of the panel.
-4. It was saved as `portrait.webp`, 864 × 954px and 48 KB.
+2. The background was removed with the Python tool `rembg` and its `isnet-general-use` model, running locally. The photo was not uploaded anywhere. The larger `birefnet-portrait` model crashed, probably from lack of memory.
+3. The cut-out had a dark fringe, so only its mask was kept and applied to the original photo.
+4. It was cropped so the face sits in the middle of the panel.
+5. It was saved as `portrait.webp`, 864 × 954px and 48 KB.
+
+To get the original photo back, run `git show 60d7e81:source/images/pfp.jpg > pfp.jpg`.
 
 ### PetSpot
 
@@ -332,7 +364,7 @@ Headings, project descriptions and the menu do not animate on scroll. If everyth
 |---|---|
 | `data/projects.yml` | Line colours, hidden links and two typo fixes |
 | `source/images/portrait.webp` | **New.** Cut-out portrait |
-| `source/images/portfolio-preview.jpg` | Replaced. The picture shown when the site is shared |
+| `source/images/portfolio-preview.jpg` | Replaced. The picture shown when the site is shared: a 1200 × 630px screenshot of the new hero |
 | `source/images/pfp.webp` | **Deleted.** Old portrait |
 | `source/images/bg-image-gemini.webp` | **Deleted.** Old background pattern |
 | `source/images/middleman-icon.jpg` | **Deleted.** Old skill logo |
@@ -341,7 +373,7 @@ Deleted files are still in the git history.
 
 ## 12. Checks
 
-All in Chrome 158 on Linux.
+All in Chrome 158 on Linux, on 2026-12-22. The build, page widths and links were checked again on 2026-12-23.
 
 | Check | Result |
 |---|---|
@@ -356,20 +388,132 @@ All in Chrome 158 on Linux.
 | Production build | Succeeds |
 | Live site after the merge | New design, files loading, dead links gone |
 
-**Not tested:** Safari, Firefox, and how smooth the animation is on a slower device. Phone and tablet sizes were simulated in Chrome.
+**Not tested:** Safari, Firefox, real phones, and how smooth the animation is on a slower device. Phone and tablet sizes were simulated in Chrome. Pedro approved the look on 2026-12-22, but which device and browser they used was not recorded.
 
-## 13. Known limits and next steps
+### How to repeat the checks
 
-**Limits**
+The project has no automated tests. The scripts used for the redesign were temporary and are gone. These steps replace them.
 
-- The fork is built for exactly two projects. A fourth large project needs a small change in `source/partials/projects.html.erb`. Small projects can be added freely.
-- The site needs Ruby 4.0.9 to build, as set in `.ruby-version`.
+**Page widths.** This opens the built page at nine widths and reports any that scroll sideways. It needs Chrome and Python 3. Every width should say `ok`.
 
-**Next steps, most useful first**
+```bash
+bundle exec middleman build
+cat > build/widths.html <<'EOF'
+<body><script>
+const sizes = [320, 360, 390, 768, 820, 991, 992, 1200, 1440];
+const check = (w) => new Promise((done) => {
+  const f = Object.assign(document.createElement("iframe"), { src: "index.html", width: w, height: 900 });
+  f.onload = () => done(`${w}: ${f.contentDocument.documentElement.scrollWidth > w ? "TOO WIDE" : "ok"}`);
+  document.body.append(f);
+});
+Promise.all(sizes.map(check)).then((r) => { document.title = r.join(", "); });
+</script></body>
+EOF
+python3 -m http.server 4599 -d build >/dev/null 2>&1 & SERVER=$!
+sleep 1
+google-chrome --headless=new --disable-gpu --virtual-time-budget=8000 --dump-dom http://127.0.0.1:4599/widths.html 2>/dev/null | grep -o '<title>[^<]*'
+kill $SERVER
+rm build/widths.html
+```
 
-1. **Bring PetSpot back.** It is the lead project, but visitors cannot try it or read its code. Before making the repo public, check it for passwords and API keys, including in older commits.
-2. **Redeploy Movie Watchlist's demo.**
-3. **Check the site in Safari and Firefox.**
+**Links.** Every line should start with 200, except LinkedIn, which answers 999 to automated checks.
+
+```bash
+grep -oE 'href="https?://[^"]+"' build/index.html | cut -d'"' -f2 | grep -v 'fonts\.' | sort -u |
+  while read -r u; do echo "$(curl -sSL -m 15 -o /dev/null -w '%{http_code}' "$u") $u"; done
+```
+
+**By hand, in the browser:**
+
+| Check | How | Good result |
+|---|---|---|
+| Nothing stays hidden | Press End, then run `document.querySelectorAll('.is-waiting').length` in the console | `0` |
+| The line | Scroll slowly from top to bottom | The tip stays 60% of the way down the screen, and the line is fully lit at the end |
+| Menu | Click Projects, About and Contact | Each heading is visible below the menu |
+| Keyboard | Press Tab through the page | Every link shows an outline |
+| Reduced motion | In DevTools, open Rendering and emulate `prefers-reduced-motion: reduce`, then reload | The line is fully lit and nothing moves |
+| JavaScript off | Turn it off in DevTools and reload | All content is visible |
+
+## 13. Open points
+
+Checked against the code, the live links and `doc/design-audit.md` on 2026-12-23. The audit's other findings are fixed, except for two small ones left as they are: images have no smaller versions for phones (G10), and the screenshots vary in brightness (P15).
+
+| # | Point | Status | Needs |
+|---|---|---|---|
+| 1 | PetSpot has no working link | Blocked | Pedro |
+| 2 | Movie Watchlist's demo is down | Blocked | Pedro |
+| 3 | There is no résumé | Not started | Pedro |
+| 4 | Projects do not say what Pedro did | Partly done | Pedro |
+| 5 | Test in other browsers and on real devices | Not started | Agent, or Pedro for real devices |
+| 6 | A fourth large project makes one disappear | Not started | Agent |
+| 7 | Issue 35 is still open on GitHub | Ready to close | Pedro |
+
+### 1. PetSpot has no working link
+
+- **What is missing:** a visitor cannot try the lead project or read its code.
+- **Status:** blocked. The buttons are hidden, and the screenshot opens full size instead.
+- **Why it is open:** the Heroku app no longer exists, and the repo is private. Both belong to Pedro.
+- **Next step:** Pedro chooses to make the repo public, redeploy the demo, or both. Before making it public, search its whole history for passwords and API keys, including the Mapbox key, and replace any that were ever committed.
+- **Then:** in `data/projects.yml`, remove the `#` before PetSpot's `github:`. For the demo, update `url` and set `online: true`.
+- **Done when:** the buttons show on the page and their links return 200.
+
+### 2. Movie Watchlist's demo is down
+
+- **What is missing:** a working demo, and a screenshot that shows the app in use.
+- **Status:** blocked. The demo button is hidden, and the code button works. The bottom 40% of the screenshot is empty, so the page crops it.
+- **Why it is open:** the Heroku app no longer exists. Hosting needs Pedro's account and the app's Cloudinary and TMDb keys.
+- **Next step:** Pedro chooses a host and redeploys https://github.com/pqdesu/rails-watch-list.
+- **Then:** in `data/projects.yml`, update `url` and set `online: true`. Add enough lists to fill the screen, and replace `source/images/projects/movie-list/movie-list-1.webp` with a 1200 × 820px WebP without the browser's frame.
+- **Done when:** "Live demo" shows on the page and its link returns 200.
+
+### 3. There is no résumé
+
+- **What is missing:** a résumé for recruiters to download. The audit rated this High (finding H2).
+- **Status:** not started. The site has no PDF and no link to one.
+- **Why it is open:** only Pedro can supply it. It was outside the redesign request.
+- **Next step:** Pedro provides a PDF. It will be public, so leave out the home address and phone number.
+- **Then:** save it as `source/resume.pdf`. Add a "Résumé" button in `source/partials/banner.html.erb` and `source/partials/contact.html.erb`, using the class `button-project`.
+- **Done when:** the button opens the PDF on the live site, and the page widths check still passes.
+
+### 4. Projects do not say what Pedro did
+
+- **What is missing:** one sentence per project on what Pedro built, and one result or problem solved. The audit rated this High (findings P3 and P8).
+- **Status:** partly done. Roles and tech tags are there. The descriptions still describe the app, with words like "user-friendly" and "sleek". Robobo and PetSpot do not mention the size of the team.
+- **Why it is open:** the facts have to come from Pedro. They must not be guessed.
+- **Next step:** ask Pedro, for PetSpot, Robobo and Movie Watchlist: what did you build yourself, what was hard, and how many people were on the team?
+- **Then:** rewrite each `description` in `data/projects.yml`.
+- **Done when:** each large project states a personal contribution that Pedro has confirmed.
+
+### 5. Test in other browsers and on real devices
+
+- **What is missing:** proof that the page works outside Chrome on Linux.
+- **Status:** not started.
+- **Why it is open:** the redesign was tested on a computer with only Chrome.
+- **Next step:** open the live site in Firefox and Safari, on an iPhone and on an Android phone. Follow the "By hand" table in [section 12](#12-checks).
+- **What to expect:** a browser without scroll-linked animation shows the line fully lit from the start. That is intended. Look closely at the fork, the large email address, the menu while scrolling, and smoothness on an older phone.
+- **Done when:** each browser and device has a line in section 12 with its version and result, and any faults are fixed or listed here.
+
+### 6. A fourth large project makes one disappear
+
+- **What is missing:** support for more or fewer than three large projects.
+- **Status:** not started. It causes no harm with the current three.
+- **Why it is open:** the fork in the line was designed for exactly two projects.
+- **The fault:** `source/partials/projects.html.erb` shows only the first and last project after the lead. With four large projects the third one vanishes without an error. With only two, the second shows twice. Both were confirmed on 2026-12-23 in a test copy: Movie Watchlist disappeared, and Robobo showed twice.
+- **Next step:** fork only the first two projects after the lead, and show any others full width below them using `partials/project`. With just one, skip the fork.
+- **Done when:** the page shows every project exactly once with two, three and four large projects, and the page widths check passes.
+
+### 7. Issue 35 is still open on GitHub
+
+- **What is missing:** closing https://github.com/pqdesu/middleman-portfolio/issues/35, "Put effects on the page to be more dynamic".
+- **Status:** ready to close. The redesign does what it asks.
+- **Next step:** Pedro closes it, or asks an agent to, with a link to pull request 42.
+- **Done when:** the issue is closed.
+
+### Ideas nobody asked for
+
+- Replace `README.md`. It still belongs to the template the site started from.
+- Update the sharing description in `source/layouts/layout.erb`. It still mentions "bootcamp projects".
+- Run the page widths and links checks automatically on each pull request.
 
 ## 14. How to change common things
 
@@ -379,9 +523,20 @@ All in Chrome 158 on Linux.
 | Show PetSpot's code button again | In `data/projects.yml`, remove the `#` before `github:` |
 | Change a project's line colour | In `data/projects.yml`, change `color` |
 | Add a small project | In `data/projects.yml`, copy the Calculator entry and keep `small: true` |
+| Add a fourth large project | Fix [open point 6](#6-a-fourth-large-project-makes-one-disappear) first |
 | Change the lead project | In `data/projects.yml`, move it to the top. It needs a `color`, and looks best with two `gallery` images |
 | Change the background | `$bg-color` in `config/_colors.scss`, and `theme-color` in `source/layouts/layout.erb` |
 | Edit the skills | The list at the top of `source/partials/skill.html.erb` |
 | Edit the career stops | The list in `source/partials/about.html.erb` |
 | Make blocks fade faster or slower | The `800ms` and `500ms` values in `components/_reveal.scss` |
-| Preview the site | Run `bundle exec middleman`, then open http://localhost:4567 |
+
+## 15. Good to know
+
+- **Do not follow "Init a new project" in `README.md`.** It is for starting a new site from the template, and one of its steps deletes the git history.
+- **The background colour is in two places.** Change `$bg-color` and `theme-color` together, or the browser bar will not match the page.
+- **The fork's timing depends on its size.** In `components/_route.scss`, the values `300%`, `7rem`, `5.5rem` and `8.5rem` were tuned for `--bend: 3.5rem`. If one changes, check the others by scrolling slowly.
+- **The line's height on the screen is set three times.** `view(block 60% 40%)` appears three times in `components/_route.scss` and must match.
+- **The email address sizes itself to its column,** using `cqi` units. Units based on the window (`vw`) made it overflow on tablets.
+- **Screenshots have empty `alt` text on purpose.** The link around each one already describes it to screen readers.
+- **Test button animation in a visible tab.** Browsers pause animation in background tabs, which looks like a fault.
+- **Netlify's previews add their own toolbar.** Use the live site or a local build for screenshots and page weight.
